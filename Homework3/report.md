@@ -573,16 +573,16 @@ $ ./hw3
 ---
 這次作業用header Node的環狀鏈串列來儲存多項式，並結合Available List進行節點的記憶體回收。
 
-實作Chain的InserrtBack()時，發現幣薛要先個別處理列讓他變成空的，如果last是空指標，直接執行last->link=newNode空指標會存取錯誤，所以先判斷是否為空串列，如果不是的話才接在last->link。
+Chain的InserrtBack()時，發現幣薛要先個別處理列讓他變成空的，如果last是空指標，直接執行last->link=newNode空指標會存取錯誤，所以先判斷是否為空串列，如果不是的話才接在last->link。
 
-實作ChainIterator時，我瞭解到為什麼要用Begin()是回傳第一個節點(first)，而End()是傳回空指標，因為迭代起走訪採用錢幣後開的概念，End()代表最後一個節點的下一個位置，當迴圈走到最後一個節點並執行++後，current會變成0，此時xHere!=xEnd就會剛好結速迴圈，這樣就不會漏掉最後一個元素
+ChainIterator時，我瞭解到為什麼要用Begin()是回傳第一個節點(first)，而End()是傳回空指標，因為迭代起走訪採用錢幣後開的概念，End()代表最後一個節點的下一個位置，當迴圈走到最後一個節點並執行++後，current會變成0，此時xHere!=xEnd就會剛好結速迴圈，這樣就不會漏掉最後一個元素
 
-實作GetNode()時，一開始我把順序寫返了，先執行av=av->link然後x=av，這樣會導致最前面可用的節點直接不見；後來改成先用x=av記住要取出來的節點，在將av一到下一個節點解決。
+GetNode()時，一開始我把順序寫返了，先執行av=av->link然後x=av，這樣會導致最前面可用的節點直接不見；後來改成先用x=av記住要取出來的節點，在將av一到下一個節點解決。
 實作解構子回收時，發現要先用next=p->link記住下一個節點位置，在呼叫RetNode(p)，否則RetNode()會把p->link改成指向av，這樣迴圈會錯亂。
 
-實作operator>>連續輸入時，一開始忘記清空多項式原本資料，造成主程式while(cin>>a>>b>>x)跑到第二組資料時，上一輪就節點沒有回收到Available List，後來在讀取新資料前補上回收就節點的迴圈才成功。
+operator>>連續輸入時，一開始忘記清空多項式原本資料，造成主程式while(cin>>a>>b>>x)跑到第二組資料時，上一輪就節點沒有回收到Available List，後來在讀取新資料前補上回收就節點的迴圈才成功。
 
-實作operator+、-時，我忘記同指數相加或相減後係數=0的情況，導致輸出線係數為0，最後加入if(cf== 0) {continue;}後結果就對了。
+operator+、-時，我忘記同指數相加或相減後係數=0的情況，導致輸出線係數為0，最後加入if(cf== 0) {continue;}後結果就對了。
 
 作業有要求使用template實作ChainNode、Chain、ChainIterator、Polynomial，在實作過程實在類別外面定義成員函式會一直忘記加上 `<T>`，還有把friend運算子(>>、<<)寫在類別外導致錯誤，最後有把friend函式寫在`Polynomial<T>`內部，並打av、GetNode()、RetNode()封裝成類別static成員然後初始化。
 
